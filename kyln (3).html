@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <meta charset="utf-8">
+        <title>Kyln-Vật lý nâng cao</title>
+        <style>
+            :root {
+                --primary-blue: #b3d5f1;
+                --secondary-blue: #5a8cc2;
+                --light-blue: #e3f2fd;
+                --accent-blue: #42a5f5;
+                --dark-blue: #1976d2;
+                --text-color: #333;
+                --bg-color: #f8f9fa;
+                --shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+
+            html, body {
+                font-family: 'Inter', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Montserrat, sans-serif;
+                margin: 0;
+                padding: 0;
+                background-color: var(--bg-color);
+                color: var(--text-color);
+                line-height: 1.6;
+            }
+
+            .centered-header {
+                text-align: center;
+            }
+            table {
+                border-collapse: collapse;
+                width: 100%;
+                margin: 20px 0;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: var(--shadow);
+            }
+
+            th, td {
+                padding: 12px 15px;
+                text-align: center;
+                border-bottom: 1px solid #ddd;
+            }
+
+            th {
+                background-color: var(--accent-blue);
+                color: white;
+                font-weight: 600;
+            }
+
+            tr:nth-child(even) {
+                background-color: var(--light-blue);
+            }
+
+            tr:nth-child(odd) {
+                background-color: white;
+            }
+
+            .header-section {
+                background-image: url(https://i.postimg.cc/qBt8f7QZ/vatlynangcao.png);
+                background-size: contain;
+                background-repeat: no-repeat;
+                background-position: center;
+                padding: 120px;
+                background-color: var(--primary-blue);
+                color: white;
+                text-align: center;
+                box-shadow: var(--shadow);
+            }
+
+            hr {
+                border: none;
+                height: 2px;
+                background: linear-gradient(to right, var(--primary-blue), var(--secondary-blue));
+                margin: 40px 0;
+            }
+
+            .content {
+                max-width: 1200px;
+                margin: 0 auto;
+                padding: 20px;
+                position: relative;
+                z-index: 1;
+            }
+
+            ol {
+                padding-left: 20px;
+            }
+
+            li {
+                margin-bottom: 20px;
+            }
+
+            ul {
+                padding-left: 20px;
+            }
+
+            p {
+                margin-bottom: 20px;
+            }
+
+            .table-container {
+                overflow-x: auto;
+            }
+
+            .roadmap-table {
+                width: 90%;
+                margin: 20px auto;
+                border-radius: 8px;
+                overflow: hidden;
+                box-shadow: var(--shadow);
+            }
+
+            .roadmap-table th {
+                background-color: var(--dark-blue);
+            }
+
+            .roadmap-table td {
+                background-color: white;
+            }
+
+            .roadmap-table tr:nth-child(even) td {
+                background-color: var(--light-blue);
+            }
+
+            h1 {
+                font-size: 2.5em;
+                margin: 0;
+                color: white;
+                text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+            }
+
+            b {
+                color: var(--secondary-blue);
+            }
+
+            .toggle-content {
+                border: 1px solid #ccc;
+                padding: 10px;
+                margin-top: 10px;
+                background-color: var(--light-blue);
+                border-radius: 5px;
+            }
+
+            button {
+                background-color: var(--accent-blue);
+                color: white;
+                border: none;
+                padding: 8px 12px;
+                cursor: pointer;
+                border-radius: 4px;
+                font-weight: 600;
+            }
+
+            button:hover {
+                background-color: var(--dark-blue);
+            }
+
+            @media (max-width: 768px) {
+                .header-section {
+                    padding: 80px 20px;
+                }
+
+                h1 {
+                    font-size: 2em;
+                }
+
+                table, .roadmap-table {
+                    font-size: 0.9em;
+                }
+
+                th, td {
+                    padding: 8px 10px;
+                }
+
+            }
+            .left-cell {
+                text-align: left;
+                padding-left: 8px; 
+            }
+
+            td:not(.left-cell) {
+                text-align: center;
+                vertical-align: middle;
+            }
+
+            .main_container {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+                gap: 30px;
+                margin: 20px 0;
+            }
+  
+            .nav-bar {
+                width: 100%;
+                background-color: var(--dark-blue);
+                display: flex;
+                justify-content: center;
+                gap: 35px;
+                padding: 10px 0;
+                position: sticky;
+                top: 0;
+                z-index: 10;
+                box-shadow: var(--shadow);
+            }
+
+            .nav-bar a {
+                color: white;
+                font-weight: 600;
+                text-decoration: none;
+                font-size: 18px;
+                transition: 0.25s;
+                padding: 8px 14px;
+                border-radius: 8px;
+            }
+
+            .nav-bar a:hover {
+                background-color: var(--accent-blue);
+                transform: translateY(-2px);
+            }
+            .product {
+                border: 1px solid #ddd;
+                border-radius: 20px;
+                overflow: hidden;
+                background-color: white;
+                box-shadow: var(--shadow);
+                transition: transform 0.3s ease;
+            }
+
+            .product:hover {
+                transform: translateY(-5px);
+            }
+
+            .product img {
+                width: 100%;
+                height: 200px;
+                object-fit: cover;
+                border-top-right-radius: 20px;
+                border-top-left-radius: 20px;
+            }
+
+            .product_desc {
+                text-align: center;
+                padding: 15px;
+            }
+
+            .product_desc h3 {
+                font-size: 24px;
+                margin: 0 0 10px 0;
+                color: var(--secondary-blue);
+            }
+
+            .product_desc p {
+                font-size: 18px;
+                color: #555;
+                margin: 10px 0;
+            }
+
+            .product_desc span {
+                display: block;
+                font-weight: bold;
+                font-size: 20px;
+                margin-top: 5px;
+                color: var(--accent-blue);
+            }
+
+            .product_desc button {
+                margin-top: 10px;
+                width: 100%;
+                padding: 10px;
+                background-color: var(--accent-blue);
+                color: white;
+                border: none;
+                border-radius: 5px;
+                cursor: pointer;
+                font-size: 16px;
+                font-weight: 600;
+            }
+
+            .product_desc button:hover {
+                background-color: var(--dark-blue);
+            }
+
+
+            @media (max-width: 768px) {
+                .main_container {
+                    grid-template-columns: 1fr;
+                    gap: 20px;
+                }
+
+                .product img {
+                    height: 150px;
+                }
+
+                .product_desc h3 {
+                    font-size: 20px;
+                }
+
+                .product_desc p {
+                    font-size: 16px;
+                }
+
+                .product_desc span {
+                    font-size: 18px;
+                }
+                .searchbox {
+                    order: -1; 
+                    margin: 10px auto;
+                }                
+            }           
+            .anhdautrang {
+                width: 150%;
+                height: 1000px;
+                display: flex;
+                text-align: center;
+                margin-bottom: 25px ;
+                border-radius: px; 
+                box-shadow: var(--shadow);
+            }
+
+            .searchbox {
+                display: flex;
+                align-items: center;
+                background-color: white;
+                border-radius: 20px;
+                padding: 5px 10px;
+                box-shadow: var(--shadow);
+            }
+
+            /* --- CSS cho ACCORDION MỚI --- */
+
+            /* Li bọc ngoài cho mục dạng bài khó */
+            #dang-bai-kho > ul {
+                list-style: none; /* Xóa dấu chấm đầu dòng */
+                padding: 0;
+            }
+
+            /* Khối Module (Mục Accordion) */
+            .accordion-item {
+              margin-bottom: 10px;
+              border: 1px solid #e0e0e0;
+              border-radius: 8px; /* Bo góc */
+              box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+              overflow: hidden; 
+            }
+
+            /* Tiêu đề (Nút bấm) */
+            .accordion-header {
+              background-color: #ffffff; 
+              color: var(--dark-blue); /* Màu chữ xanh đậm */
+              padding: 15px 20px;
+              width: 100%;
+              text-align: left;
+              border: none;
+              cursor: pointer;
+              font-size: 18px;
+              font-weight: 600;
+              display: flex;
+              justify-content: space-between;
+              align-items: center;
+              transition: background-color 0.3s;
+            }
+
+            .accordion-header:hover {
+              background-color: var(--light-blue);
+            }
+
+            /* Mũi tên (Dùng border trick) */
+            .accordion-arrow {
+              width: 0;
+              height: 0;
+              border-left: 5px solid transparent;
+              border-right: 5px solid transparent;
+              border-top: 5px solid var(--dark-blue); /* Mũi tên chỉ xuống ban đầu */
+              transition: transform 0.3s;
+            }
+
+            /* Xoay mũi tên khi được mở */
+            .accordion-arrow.active {
+              transform: rotate(180deg); /* Mũi tên chỉ lên */
+            }
+
+            /* Nội dung chi tiết */
+            .accordion-content {
+              padding: 0 20px;
+              background-color: #fafafa;
+              max-height: 0; /* Ban đầu ẩn hoàn toàn */
+              overflow: hidden;
+              transition: max-height 0.3s ease-out; /* Hiệu ứng trượt */
+            }
+
+            .accordion-content p {
+                padding: 15px 0;
+                margin: 0;
+                color: #555;
+                border-top: 1px solid #e0e0e0;
+            }
+        </style>
+    </head>
+    <body>
+
+        <div class="header-section"> </div>
+        <div class="nav-bar">
+            <div class="searchbox">
+                <input type="text" id="text" placeholder="Tìm kiếm...">
+            </div>
+            <a href="#muc-tieu">Mục Tiêu</a>
+            <a href="#lo-trinh">Lộ trình</a>
+            <a href="#dang-bai-kho">Các dạng bài khó</a>
+            <a href="#thach-thuc-tuan">Thách thức tuần</a>
+            <a href="#khoa-hoc">Khóa học</a>
+            <a href="#tu-van">Tư vấn</a>
+        </div>
+    <div class="anhdautrang">
+    <img src="https://i.postimg.cc/SxbbhJ4y/hoanthien-01.png" alt="anhbiatamka">
+    </div>
+    <div>      
+        <div class="content">
+        <ol type="I">
+            <li id="muc-tieu"> <b>Mục Tiêu</b>
+                <ul type="circle">
+                    <li>Aim <b>10 điểm</b> lý THPT</li>
+                    <li>Đạt <b>giải nhất</b> học sinh giỏi Vật Lý các cấp</li>
+                    <li>Khơi nguồn <b>cảm hứng</b> cho mọi người xung quanh</li>
+                </ul>
+            </li>
+            <li id="lo-trinh"> <b>Lộ trình</b> <br>
+                <ol>
+                    <div class="table-container">
+                    <table border="1" cellspacing="0">
+                    <caption align="center" style="font-size: 160%; font-family: Montserrat;"><b>CÓ THỂ EM CHƯA BIẾT </b></caption>
+                        <tr >
+                            <th rowspan="2" style="background-color: var(--accent-blue)">Giáo viên chuyên môn</th>
+                            <th colspan="8" class="centered-header" style="background-color: var(--dark-blue)">Các chuyên đề nâng cao</th>
+                        </tr>
+                        <tr style="background-color: var(--light-blue)">
+                            <th>Động lực học</th>
+                            <th>Bảo toàn năng lượng</th>
+                            <th>Vật lý nhiệt</th>
+                            <th>Khí lý tưởng</th>
+                            <th>Từ trường</th>
+                            <th>Vật lý hạt nhân</th>
+                            <th>Dao động điều hoà</th>
+                            <th>Mạch điện</th>
+                        </tr>
+                        <tr style="background-color: #ffffcc">
+                            <td class="left-cell">Trần Xuân Lịch</td>
+                            <td></td><td>X</td><td></td><td>X</td><td></td><td></td><td>X</td><td></td>
+                        </tr>
+                        <tr style="background-color: #e6ccff">
+                            <td class="left-cell">Nguyễn Văn Bảo Nam</td>
+                            <td>X</td><td></td><td></td><td></td><td></td><td></td><td>X</td><td></td>
+                        </tr>
+                        <tr style="background-color: #ffffcc">
+                            <td class="left-cell">Nguyễn Ngọc Quý</td>
+                            <td></td><td></td><td>X</td><td></td><td></td><td></td><td></td><td>X</td>
+                        </tr>
+                        <tr style="background-color: #e6ccff">
+                            <td class="left-cell">Nguyễn Trọng Khoa</td>
+                            <td>X</td><td></td><td></td><td></td><td></td><td>X</td><td></td><td></td>
+                        </tr>
+                        <tr style="background-color: #ffffcc">
+                            <td class="left-cell">Nguyễn Minh Thư</td>
+                            <td></td><td></td><td>X</td><td></td><td></td><td>X</td><td></td><td></td>
+                        </tr>
+                        <tr style="background-color: #e6ccff">
+                            <td class="left-cell">Nguyễn Hoàng Bảo Trúc</td>
+                            <td></td><td>X</td><td></td><td></td><td>X</td><td></td><td></td><td></td>
+                        </tr>
+                        <tr style="background-color: #ffffcc">
+                            <td class="left-cell">Võ Ngô Hải Yến</td><td></td>
+                            <td>X</td><td></td><td></td><td></td><td></td><td>X</td><td></td>
+                        </tr>  
+                        <tr style="background-color: #e6ccff">
+                            <td class="left-cell">Đoàn Tấn Lâm</td><td></td><td>
+                            </td><td></td><td></td><td>X</td><td></td><td></td><td>X</td>
+                        </tr>                        
+                    </table>
+                    </div>
+                    <p>Ở trên là một số giáo viên tiêu biểu  sẽ giải đáp các thắc mắc của các bạn trong quá trình ôn luyện. Đừng ngại chia sẻ vướng mắc của mình nhé.</p>
+                    <div class="table-container">
+                    <table class="roadmap-table" border="1" style="width:90%" align="center">
+                            <caption align="center" style="font-size: 160%; font-family: Montserrat;"><b><i>LỘ TRÌNH TIẾN TỚI ƯỚC MƠ</i></b></caption>
+                                <tr style="background-color: var(--dark-blue); color: white;">
+                                    <th>Giai đoạn</th>
+                                    <th>Thời gian</th>
+                                    <th>Mục tiêu</th>
+                                </tr>
+                                <tr>
+                                    <td class="left-cell">1. Nền tảng</td>
+                                    <td>2–4 tuần</td>
+                                    <td>Nắm chắc cơ, điện, dao động cơ bản</td>
+                                </tr>
+                                <tr>
+                                    <td class="left-cell">2. Nâng cấp</td>
+                                    <td>1–2 tháng</td>
+                                    <td>Làm được dạng bài nâng cao chương trình</td>
+                                </tr>
+                                <tr>
+                                    <td class="left-cell">3. Chuyên sâu</td>
+                                    <td>2–3 tháng</td>
+                                    <td>Dạng HSG tỉnh, xử lí bài nhiều bước</td>
+                                </tr>
+                                <tr>
+                                    <td class="left-cell">4. Siêu tốc</td>
+                                    <td>1 tháng</td>
+                                    <td>Tối ưu công thức – nhận dạng nhanh</td>
+                                </tr>
+                                <tr>
+                                    <td class="left-cell">5. Luyện đề</td>
+                                    <td>Liên tục</td>
+                                    <td>Đề HSG, mô phỏng, chấm tự động</td>
+                                </tr>
+                            </table>
+                    </div>
+                    <p>Mỗi sự cố gắng của bạn hôm nay sẽ góp phần làm nên thành công rực rỡ trong tương lai. Còn nếu không thành công thì sao? Không sao cả, thành công không cho chúng ta bài học, mà thất bại mới cho chúng ta bài học đắt giá.</p>  
+                </ol>
+            </li>
+            <li id="dang-bai-kho"> 
+                <b>Các dạng bài khó thường gặp</b>
+                <br>
+                <ul id="accordion-list">
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(1)">
+                            Khí lý tưởng
+                            <span class="accordion-arrow" id="arrow-1"></span>
+                        </button>
+                        <div class="accordion-content" id="content-1">
+                            <p>
+                                -Xilanh gắn lò xo
+                                <br>-Thất thoát khí
+                                <br>-Khinh khí cầu
+                                <br>-Bóng thám không
+                                <br>-Sơ đồ chuyển đổi trạng thái
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(2)">
+                            Vật lý nhiệt
+                            <span class="accordion-arrow" id="arrow-2"></span>
+                        </button>
+                        <div class="accordion-content" id="content-2">
+                            <p>
+                                -Nhiều vật cùng trao đổi nhiệt
+                                <br>-Tính sai số trong thí nghiệm
+                                <br>-Định luật 1 nhiệt động lực học
+                                <br>-Trao đổi nhiệt có thất thoát ra môi trường
+                                <br>-Mô hình thực tế
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(3)">
+                            Từ trường
+                            <span class="accordion-arrow" id="arrow-3"></span>
+                        </button>
+                        <div class="accordion-content" id="content-3">
+                            <p>
+                                -Dòng điện cảm ứng
+                                <br>-Cuộn dây kim loại chuyển động trong từ trường
+                                <br>-Mô hình thực tế, ứng dụng
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="accordion-item">
+                        <button class="accordion-header" onclick="toggleAccordion(4)">
+                            Mạch điện
+                            <span class="accordion-arrow" id="arrow-4"></span>
+                        </button>
+                        <div class="accordion-content" id="content-4">
+                            <p>
+                                -Vẽ lại mạch điện
+                                <br>-Định luật Kiếc-sốp 1
+                                <br>-Định luật Kiếc-sốp 2
+                                <br>-Mạch điện chứa tụ điện
+                                <br>-Tụ phóng điện tích
+                            </p>
+                        </div>
+                    </div>
+                </ul>
+                <p>Để vượt qua các dạng bài này, hãy luyện tập thường xuyên, sử dụng phương pháp giải bài tập một cách có hệ thống, và tham khảo lời giải từ giáo viên chuyên môn. Chúc bạn thành công!</p>
+           
+                </li>
+            <li id="thach-thuc-tuan">
+                <h3><b>Thách thức tuần </b></h3>
+                <p></p>
+                <p style="color:red"><b>Liệu bạn có đủ khả năng để vượt qua thử thách tuần này không? <u>Hãy thử sức với ví dụ này nhé!</u> </b></p>
+                <p>Cho mạch điện như hình vẽ</p>
+                <img src="https://vatlypt.com/wp-content/uploads/dinh-luat-om-cho-doan-mach-chua-tu-dien-5113-26.jpg" alt="định luật ôm">
+                <p>E<sub>1</sub> = 6V; E<sub>2</sub> = 9V; r<sub>1</sub> = r<sub>2</sub> = 0; R<sub>1</sub> = R<sub>3</sub> = 8µΩ; R<sub>4</sub> = 1,5Ω, C<sub>1</sub> = 0,5µF; C<sub>2</sub> = 0,2µF, Đ(12V-18W). Khi chưa mắc vào mạch các tụ chưa tích điện.<br>
+                a/ Ban đầu khóa K ngắt, tính điện tích của các tụ điện<br>
+                b/ Đóng khóa K thì đèn sáng bình thường. Hãy tính R<sub>2</sub>, điện lượng chuyển qua R<sub>1</sub> và nói rõ chiều của các electron.</p>
+        <div style="border:1px solid #ccc; padding:15px; width:100%; background:#f9f9f9;" >
+                <h3>💬 Câu trả lời </h3>
+            <textarea id="commentInput" rows="4" style="width:100%;" placeholder="Nhập câu trả lời tại đây..."></textarea>
+            <br><br>
+            <button onclick="postComment()" style="padding:5px 10px;">Gửi</button><hr>
+        <div id="commentBox">
+    </div>
+</div>
+        <script>
+            function postComment(){
+                var content = document.getElementById("commentInput").value;
+                    if(content.trim() === ""){
+                        alert("Vui lòng nhập bình luận!");
+                        return;
+                    }
+                var area = document.getElementById("commentBox");
+                var newCmt = document.createElement("div");
+                newCmt.style.padding = "10px";
+                newCmt.style.margin = "10px 0";
+                newCmt.style.backgroundColor = "#eeeeee";
+                newCmt.style.borderRadius = "5px";
+                newCmt.innerHTML = content;
+                area.prepend(newCmt); 
+                document.getElementById("commentInput").value = "";
+            }
+        </script>
+            </li>
+            <li id="khoa-hoc">
+                <b>Các khóa học</b> <div class="main_container">
+                    <div class="product">
+                        <img src="https://via.placeholder.com/300x200?text=Vật+Lý+Nhiệt" alt="Khóa học Vật Lý Nhiệt">
+                        <div class="product_desc">
+                            <h3>Vật Lý Nhiệt</h3>
+                            <p>Khóa học về vật lý nhiệt với giáo viên Nguyễn Ngọc Quý và Nguyễn Minh Thư.</p>
+                            <span>Giá: 550.000 VND</span>
+                            <button onclick="alert('Đăng ký khóa học Vật Lý Nhiệt thành công')">Đăng Ký</button>
+                        </div>
+                    </div>
+
+                    <div class="product">
+                        <img src="https://via.placeholder.com/300x200?text=Động+Lực+Học" alt="Khóa học Động Lực Học">
+                        <div class="product_desc">
+                            <h3>Động Lực Học</h3>
+                            <p>Khóa học chuyên sâu về động lực học với giáo viên Nguyễn Văn Bảo Nam và Nguyễn Trọng Khoa.</p>
+                            <span>Giá: 500.000 VND</span>
+                            <button onclick="alert('Đăng ký khóa học Động Lực Học thành công')">Đăng Ký</button>
+                        </div>
+                    </div>
+
+                    <div class="product">
+                        <img src="https://via.placeholder.com/300x200?text=Bảo+Toàn+Năng+Lượng" alt="Khóa học Bảo Toàn Năng Lượng">
+                        <div class="product_desc">
+                            <h3>Bảo Toàn Năng Lượng</h3>
+                            <p>Khóa học về bảo toàn năng lượng với giáo viên Trần Xuân Lịch và Nguyễn Hoàng Bảo Trúc.</p>
+                            <span>Giá: 600.000 VND</span>
+                            <button onclick="alert('Đăng ký khóa học Bảo Toàn Năng Lượng thành công')">Đăng Ký</button>
+                        </div>
+                    </div>
+
+                    <div class="product">
+                        <img src="https://via.placeholder.com/300x200?text=Động+Lực+Học" alt="Khóa học Động Lực Học">
+                        <div class="product_desc">
+                            <h3>Động Lực Học</h3>
+                            <p>Khóa học chuyên sâu về động lực học với giáo viên Nguyễn Văn Bảo Nam và Nguyễn Trọng Khoa.</p>
+                            <span>Giá: 500.000 VND</span>
+                            <button onclick="alert('Đăng ký khóa học Động Lực Học thành công')">Đăng Ký</button>
+                        </div>
+                    </div>
+
+                </div>
+            </li>
+        </ol>
+        </div> </div>     
+ <script>
+    function toggleAccordion(index) {
+        var content = document.getElementById('content-' + index);
+        var arrow = document.getElementById('arrow-' + index);
+        var isOpen = content.style.maxHeight !== '0px' && content.style.maxHeight !== '';
+                // Tùy chọn: Đóng tất cả các accordion khác để chỉ mở một cái duy nhất
+        closeAllAccordions();
+        if (!isOpen) {
+            content.style.maxHeight = content.scrollHeight + 'px'; 
+            arrow.classList.add('active');
+        }
+    }
+
+    function closeAllAccordions() {
+        var allContents = document.querySelectorAll('#accordion-list .accordion-content');
+        var allArrows = document.querySelectorAll('#accordion-list .accordion-arrow');
+        
+        for (var i = 0; i < allContents.length; i++) {
+            allContents[i].style.maxHeight = '0';
+        }
+        for (var i = 0; i < allArrows.length; i++) {
+            allArrows[i].classList.remove('active');
+        }
+    }
+      // Đóng tất cả các accordion khi trang được tải xong  
+    document.addEventListener('DOMContentLoaded', closeAllAccordions);
+    function postComment(){
+        var content = document.getElementById("commentInput").value;
+            if(content.trim() === ""){
+                alert("Vui lòng nhập bình luận!");
+                return;
+            }
+        var area = document.getElementById("commentBox");
+        var newCmt = document.createElement("div");
+        newCmt.style.padding = "10px";
+        newCmt.style.margin = "10px 0";
+        newCmt.style.backgroundColor = "#eeeeee";
+        newCmt.style.borderRadius = "5px";
+        newCmt.innerHTML = content;
+        area.prepend(newCmt); 
+        document.getElementById("commentInput").value = "";
+    }
+</script>
+    </body>
+</html>
